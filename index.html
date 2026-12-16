@@ -10,7 +10,7 @@
   --bg:#ffffff; --bg-alt:#f5f5f7; --card:#ffffff;
   --text:#1d1d1f; --secondary:#6e6e73; --line:#d2d2d7;
   --blue:#0071e3; --blue-hover:#0077ed; --blue-soft:#eef5ff;
-  --red:#d70015; --red-bg:#fff1f1; --green:#1d8127;
+  --red:#d70015; --red-bg:#fff1f1; --green:#1d8127; --low:#0058b0;
   --input-bg:#ffffff; --pill-gray:#e8e8ed;
   --shadow:0 4px 24px rgba(0,0,0,.06);
   --code-bg:#1d1d1f; --code-text:#f5f5f7;
@@ -21,7 +21,7 @@
     --bg:#000000; --bg-alt:#161617; --card:#1d1d1f;
     --text:#f5f5f7; --secondary:#a1a1a6; --line:#424245;
     --blue:#2997ff; --blue-hover:#53a9ff; --blue-soft:#0a2a4a;
-    --red:#ff6961; --red-bg:#3a1214; --green:#30d158;
+    --red:#ff6961; --red-bg:#3a1214; --green:#30d158; --low:#64b5ff;
     --input-bg:#2c2c2e; --pill-gray:#2c2c2e;
     --shadow:0 4px 24px rgba(0,0,0,.45);
     --code-bg:#000000; --code-text:#f5f5f7;
@@ -61,12 +61,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display"
 .field .ref{font-size:13px;color:var(--secondary);margin-top:2px}
 .item-desc{font-size:12.5px;color:var(--secondary);line-height:1.6;margin-top:6px}
 body.hide-desc .item-desc{display:none}
+.field select{width:118px;padding:11px 6px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:var(--input-bg);color:var(--text)}
 .field input{width:118px;padding:11px 10px;border:1.5px solid var(--line);border-radius:12px;font-size:17px;text-align:center;background:var(--input-bg);color:var(--text)}
 .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.18)}
 .field input::placeholder{color:var(--secondary);opacity:.6}
 .unit{font-size:12px;color:var(--secondary);text-align:center;margin-top:4px}
 .flag{font-size:13px;font-weight:700;min-height:20px;margin-top:6px}
-.flag.up{color:var(--red)} .flag.down{color:var(--green)} .flag.ok{color:var(--secondary);font-weight:400}
+.flag.up{color:var(--red)} .flag.down{color:var(--low)} .flag.ok{color:var(--secondary);font-weight:400}
 .flag.warn{color:#b25000;font-weight:700}
 .desc-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:980px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .desc-toggle .dot{width:40px;height:24px;border-radius:980px;background:var(--green);position:relative;transition:background .2s;flex:none}
@@ -102,11 +103,14 @@ button{cursor:pointer}
 .cause{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 14px 14px 0;padding:12px 16px;margin-top:12px;font-size:14.5px}
 .tag{display:inline-block;font-size:13px;border-radius:980px;padding:4px 12px;margin:2px 6px 2px 0;background:var(--bg-alt);color:var(--text);border:1px solid var(--line)}
 .tag.hot{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.cause ul{margin-left:20px}
 table.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px;background:var(--card);border-radius:14px;overflow:hidden}
 table.mini th,table.mini td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 table.mini th{background:var(--bg-alt)}
 footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28px 20px 40px}
 .hidden{display:none!important}
+.crit{background:var(--red-bg);border:2px solid var(--red);border-radius:14px;padding:12px 16px;margin-bottom:12px;font-weight:700}
+.mode{display:block;font-size:14px;margin-top:12px}
 @media print{
   :root{
     --bg:#ffffff; --bg-alt:#f5f5f7; --card:#ffffff;
@@ -130,7 +134,7 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 }
 </style>
 </head>
-<body>
+<body class="hide-desc">
 <nav class="topnav">
 <div class="nav-inner">
 <div class="nav-title">血气分析 <span>Blood Gas</span></div>
@@ -140,8 +144,8 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 
 <header class="hero">
 <h1>血气分析。<br><span>酸碱一目了然。</span></h1>
-<p class="hero-sub">手动输入 18 项化验值，核心 6 项必填：pH、PaCO₂、实际碳酸氢 AB、标准碳酸氢 SB、钠、氯。其余选填，有值纳入判断，无值自动跳过。结果默认隐藏，点击后显示分步推理与可能病因。</p>
-<div class="hero-pills"><span>18 项全收录</span><span>6 项必填</span><span>AG 可自动计算</span><span>深色模式适配</span></div>
+<p class="hero-sub">必填 3 项：pH、PaCO₂、实际碳酸氢 AB。录入钠、氯后计算阴离子隙，再录白蛋白可做校正。其余选填。仅适用于动脉血气。</p>
+<div class="hero-pills"><span>3 项必填</span><span>AG 白蛋白校正</span><span>混合紊乱识别</span><span>深色模式适配</span></div>
 </header>
 
 <main class="page">
@@ -149,22 +153,23 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 <section class="panel" id="input">
 <div class="panel-head">
 <div><h2>输入化验值<small>空白手动输入 · 右侧为参考值</small></h2></div>
-<button class="desc-toggle" id="descToggle" onclick="toggleDesc()"><span class="dot"></span><span id="descToggleText">隐藏说明</span></button>
+<button class="desc-toggle" id="descToggle" onclick="toggleDesc()"><span class="dot"></span><span id="descToggleText">显示说明</span></button>
 </div>
-<p class="sub">红色 ▲ 为高于上限，绿色 ▼ 为低于下限。PaCO₂临床按 35~45 判断（化验单印 0~75 范围过大，已校正）。每项下方灰色小字为指标说明，可用右上角开关显示 / 隐藏。</p>
-<div class="group-title">电解质</div>
-<div class="grid" id="groupA"></div>
+<p class="sub">红色 ▲ 为高于上限，蓝色 ▼ 为低于下限。参考范围因仪器和实验室而异，请以本院为准。指标说明默认收起，可用右上角开关显示。</p>
 <div class="group-title">酸碱核心</div>
 <div class="grid" id="groupB"></div>
+<div class="group-title">电解质与白蛋白</div>
+<div class="grid" id="groupA"></div>
 <div class="group-title">氧合与代谢</div>
 <div class="grid" id="groupC"></div>
+<label class="mode"><input type="checkbox" id="direct"> 临床模式：分析后直接显示结果（不勾选为教学模式，先遮挡）</label>
 <div class="btnrow">
 <button class="btn-primary" onclick="analyze()">开始分析</button>
 <button class="btn-secondary" onclick="resetAll()">清空重填</button>
 </div>
 <div class="alert-box" id="alertBox"></div>
 <p class="hint" id="err"></p>
-<p class="hint">注：△钾 / △钠 / △氯 / △葡萄糖的“△”为床旁血气通道标识，意义同血清电解质。AG 若留空但钠、氯、AB 齐全，系统将自动计算：AG = Na − (Cl + HCO₃)。</p>
+<p class="hint">注：“△”为床旁血气通道标识。有钠、氯时 AG 按 Na − Cl − HCO₃⁻（不含 K⁺）计算。任一输入改动后，原结果会自动清除。</p>
 </section>
 
 <section class="panel white" id="resultCard">
@@ -172,17 +177,19 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 <div id="resultLock">
 <div class="lockbox" id="lockbox">
 <h3>分析尚未运行</h3>
-<p class="sub">输入核心 6 项后点“开始分析”，再点下方按钮查看诊断。</p>
+<p class="sub">输入必填 3 项后点“开始分析”，再点下方按钮查看诊断。</p>
 <div id="diagText">——</div>
 <button class="btn-primary" id="revealBtn" onclick="toggleReveal()" disabled>点击显示诊断与分析</button>
 </div>
 <div id="detail" class="hidden">
 <div style="text-align:left">
+<div id="critBox"></div>
 <div id="diagFinal"></div>
 <div id="diagTags" style="margin:10px 0"></div>
 <div class="steps" id="steps"></div>
 <div class="calc" id="calc"></div>
 <div id="causes"></div>
+<p class="hint" id="stamp"></p>
 <table class="mini" id="sumTable"></table>
 <div class="btnrow">
 <button class="btn-secondary" onclick="toggleReveal(true)">再次隐藏</button>
@@ -197,12 +204,14 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 <div class="panel-head"><div><h2>判读逻辑<small>供核对</small></h2></div></div>
 <div class="steps">
 <ul>
-<li><b>第 1 步看 pH：</b> &lt;7.35 酸血症，&gt;7.45 碱血症，之间为正常或代偿期。</li>
-<li><b>第 2 步看原发：</b> HCO₃⁻&lt;22 为代酸趋向，&gt;27 为代碱趋向；PaCO₂&gt;45 为呼酸趋向，&lt;35 为呼碱趋向。AB&gt;SB 支持代碱 / 呼酸，AB&lt;SB 支持代酸 / 呼碱。</li>
-<li><b>第 3 步看代偿公式：</b> 代酸 Winter 公式预期 PaCO₂=1.5×HCO₃+8±2；代碱预期 PaCO₂=0.7×HCO₃+21±5；急慢性呼酸呼碱用经典系数判断是否单纯或混合。</li>
-<li><b>第 4 步看 AG：</b> AG&gt;12 高 AG 代酸，AG&lt;8 低 AG（多为低蛋白 / 稀释 / 检验因素，现行无 K 口径正常 8~12，与化验单印 10~20 不同已在单项说明标注）。高 AG 时算 Delta 比值（1~2 单纯、&lt;1 合并高氯代酸、&gt;2 合并代碱）鉴别三重紊乱。</li>
-<li><b>第 5 步看辅助：</b> BE、乳酸、K / Cl（K 按本单 3.5~4.9 判高低的统一口径）、血糖、PaO₂ / A-aDO₂、Hct / Ca 辅助解释病因与氧合。</li>
+<li><b>0. 自洽校验：</b>按 [H⁺]=24×PaCO₂/HCO₃⁻ 推算 pH，与实测相差超过 0.08 则不判读。</li>
+<li><b>1. 原发紊乱：</b>pH 异常时按方向确定；pH 正常而 PaCO₂、HCO₃⁻ 同向改变时，以 7.40 为界判断主次。两者都指向同一方向时直接判混合。</li>
+<li><b>2. 代偿（仅针对原发）：</b>代酸 PaCO₂=1.5×HCO₃⁻+8±2；代碱 PaCO₂=0.7×HCO₃⁻+21±5（上限55）；呼酸 ΔHCO₃⁻ 急性 0.1×ΔPaCO₂±1.5（上限30）、慢性 0.35×ΔPaCO₂±5.58（上限45）；呼碱 急性 0.2×ΔPaCO₂±2.5（下限18）、慢性 0.5×ΔPaCO₂±2.5（下限12）。</li>
+<li><b>3. AG：</b>AG=Na−Cl−HCO₃⁻；校正 AG=AG+0.25×(40−白蛋白 g/L)；&gt;16 判高 AG 代酸；&gt;12 且 ≤16 时，仅在另有代酸证据时判定。</li>
+<li><b>4. Δgap：</b>(校正AG−12)−(24−HCO₃⁻)；&gt;6 提示合并代碱，&lt;−6 提示合并正常 AG 代酸。</li>
+<li><b>5. 氧合：</b>A-a 差 = FiO₂×(760−47) − PaCO₂/0.8 − PaO₂（按海平面）；空气下上限约 年龄/4+4。</li>
 </ul>
+<p>AB−SB 只反映呼吸因素（PaCO₂ 偏离 40 的影响），不单独用于定性。危急值阈值为默认值，应按本院危急值目录调整。代偿公式及容差上线前请对照所用教材与指南复核。规则版本 0.20-draft。</p>
 </div>
 </section>
 
@@ -212,228 +221,297 @@ footer.site{color:var(--secondary);font-size:12.5px;text-align:center;padding:28
 <script>
 const ITEMS=[
  {id:'K',name:'△钾',unit:'mmol/L',ref:'3.5 ~ 4.9',low:3.5,high:4.9,pmin:1,pmax:8,req:false,group:'A',desc:'维持细胞膜电位与肌肉收缩；低钾多见于呕吐、利尿、代碱，高钾多见于肾衰、代酸。'},
- {id:'Na',name:'△钠',unit:'mmol/L',ref:'138 ~ 146',low:138,high:146,pmin:90,pmax:180,req:true,group:'A',desc:'维持血浆渗透压；异常提示水钠失衡，也是计算AG的必需项。'},
- {id:'Cl',name:'△氯',unit:'mmol/L',ref:'98 ~ 109',low:98,high:109,pmin:60,pmax:140,req:true,group:'A',desc:'与HCO₃⁻共同维持电中性；高氯倾向高氯性代酸，低氯倾向代碱。'},
+ {id:'Na',name:'△钠',unit:'mmol/L',ref:'138 ~ 146',low:138,high:146,pmin:90,pmax:180,req:false,group:'A',desc:'维持血浆渗透压；异常提示水钠失衡，也是计算AG的必需项。'},
+ {id:'Cl',name:'△氯',unit:'mmol/L',ref:'98 ~ 109',low:98,high:109,pmin:60,pmax:140,req:false,group:'A',desc:'与HCO₃⁻共同维持电中性；高氯倾向高氯性代酸，低氯倾向代碱。'},
+ {id:'Alb',name:'血清白蛋白',unit:'g/L',ref:'40 ~ 55',low:40,high:55,pmin:5,pmax:70,req:false,group:'A',desc:'用于校正AG：每降低10 g/L，AG约下降2.5 mmol/L。'},
  {id:'iCa',name:'离子钙',unit:'mmol/L',ref:'1.12 ~ 1.32',low:1.12,high:1.32,pmin:0.4,pmax:2.0,req:false,group:'A',desc:'游离钙决定神经肌肉兴奋性与心肌收缩；碱中毒时降低易抽搐。'},
  {id:'pH',name:'pH',unit:'—',ref:'7.350 ~ 7.450',low:7.35,high:7.45,pmin:6.5,pmax:8.0,req:true,group:'B',step:'0.001',desc:'血液酸碱度金标准；<7.35为酸血症，>7.45为碱血症，正常不能排除代偿期紊乱。'},
- {id:'PaCO2',name:'二氧化碳分压',unit:'mmHg',ref:'35.0 ~ 45.0（临床）',low:35,high:45,pmin:5,pmax:150,req:true,group:'B',desc:'反映肺通气；升高为呼酸趋向（通气不足），降低为呼碱趋向（通气过度）。'},
+ {id:'PaCO2',name:'二氧化碳分压',unit:'mmHg',ref:'35.0 ~ 45.0',low:35,high:45,pmin:5,pmax:150,req:true,group:'B',desc:'反映肺通气；升高为呼酸趋向（通气不足），降低为呼碱趋向（通气过度）。'},
  {id:'AB',name:'实际碳酸氢 AB',unit:'mmol/L',ref:'22.0 ~ 27.0',low:22,high:27,pmin:2,pmax:60,req:true,group:'B',desc:'体内真实HCO₃⁻，受代谢与呼吸双重影响；降低倾向代酸，升高倾向代碱。'},
- {id:'SB',name:'标准碳酸氢 SB',unit:'mmol/L',ref:'22.0 ~ 27.0',low:22,high:27,pmin:2,pmax:60,req:true,group:'B',desc:'排除呼吸因素后的代谢成分；AB＞SB支持代碱/呼酸，AB＜SB支持代酸/呼碱。'},
+ {id:'SB',name:'标准碳酸氢 SB',unit:'mmol/L',ref:'22.0 ~ 27.0',low:22,high:27,pmin:2,pmax:60,req:false,group:'B',desc:'排除呼吸因素后的代谢成分；AB与SB之差反映呼吸因素的影响。'},
  {id:'BE',name:'剩余碱 BE',unit:'mmol/L',ref:'-3.0 ~ 3.0',low:-3,high:3,pmin:-30,pmax:30,req:false,group:'B',desc:'代谢性酸碱的定量指标；正值加大为碱过多，负值加大为酸过多。'},
  {id:'BB',name:'全血缓冲碱 BB',unit:'mmol/L',ref:'45 ~ 55',low:45,high:55,pmin:20,pmax:80,req:false,group:'B',desc:'全部缓冲碱总和；反映机体缓冲储备是否耗竭。'},
  {id:'TCO2',name:'总二氧化碳',unit:'mmol/L',ref:'24.0 ~ 29.0',low:24,high:29,pmin:2,pmax:60,req:false,group:'B',desc:'约等于HCO₃⁻+溶解CO₂，主要随HCO₃⁻升降，用于交叉核对AB。'},
  {id:'ECFBE',name:'细胞外液剩余碱',unit:'mmol/L',ref:'-3.0 ~ 3.0',low:-3,high:3,pmin:-30,pmax:30,req:false,group:'B',desc:'细胞外液层面的BE，意义同BE，更稳定，辅助判断代谢成分。'},
  {id:'PaO2',name:'氧分压',unit:'mmHg',ref:'80.0 ~ 105.0',low:80,high:105,pmin:10,pmax:700,req:false,group:'C',desc:'动脉氧含量；升高多为吸氧状态，需结合FiO₂算氧合指数，禁忌单看好坏。'},
- {id:'AaDO2',name:'肺-动脉氧压差',unit:'mmHg',ref:'25 ~ 75',low:25,high:75,pmin:0,pmax:300,req:false,group:'C',desc:'肺泡向血液弥散效率；明显升高提示V/Q失调、分流或弥散障碍。'},
- {id:'AG',name:'阴离子隙 AG',unit:'mmol/L',ref:'8 ~ 12（现行·无K口径）',low:8,high:12,pmin:0,pmax:40,req:false,group:'C',auto:true,desc:'未测定阴离子；>12为高AG代酸，<8低AG多见于低蛋白/稀释/检验因素。可留空自动计算。'},
+ {id:'AaDO2',name:'肺泡-动脉氧压差',unit:'mmHg',ref:'随年龄和FiO₂而变',low:null,high:null,pmin:0,pmax:700,req:false,group:'C',desc:'增大提示V/Q失调、分流或弥散障碍。留空时可由FiO₂、PaO₂、PaCO₂推算。'},
+ {id:'FiO2',name:'吸入氧浓度 FiO₂',unit:'%',ref:'空气 21',low:null,high:null,pmin:21,pmax:100,req:false,group:'C',desc:'用于计算氧合指数和A-a差。'},
+ {id:'age',name:'年龄',unit:'岁',ref:'成人',low:null,high:null,pmin:14,pmax:120,step:'1',req:false,group:'C',desc:'用于估计A-a差的正常上限。'},
+ {id:'AG',name:'阴离子隙 AG',unit:'mmol/L',ref:'8 ~ 12（不含K）',low:8,high:12,pmin:0,pmax:40,req:false,group:'C',auto:true,desc:'未测定阴离子；>12为高AG代酸，<8低AG多见于低蛋白/稀释/检验因素。有钠氯时以计算值为准，可留空。'},
  {id:'Hct',name:'血球压积',unit:'%',ref:'38 ~ 51',low:38,high:51,pmin:5,pmax:75,req:false,group:'C',desc:'红细胞占比；降低为贫血/稀释致携氧下降，升高为浓缩/红细胞增多。'},
  {id:'Glu',name:'△葡萄糖',unit:'mmol/L',ref:'3.9 ~ 6.1',low:3.9,high:6.1,pmin:1,pmax:40,req:false,group:'C',desc:'应激、输糖、糖尿病均可升高；低血糖也需警惕，注意与酮症酸中毒鉴别。'},
  {id:'Lac',name:'乳酸',unit:'mmol/L',ref:'0.5 ~ 1.7',low:0.5,high:1.7,pmin:0.1,pmax:30,req:false,group:'C',desc:'组织灌注指标；>2提示无氧酵解、休克或缺氧，正常则暂无严重低灌注。'},
 ];
+/*LOGIC-START*/
+const RULE_VERSION='0.20-draft';
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const has=x=>x!==null&&x!==undefined;
+const NAMES={hagma:'高AG代谢性酸中毒',nagma:'正常AG（高氯性）代谢性酸中毒',metAcid:'代谢性酸中毒',metAlk:'代谢性碱中毒',respAcid:'呼吸性酸中毒',respAlk:'呼吸性碱中毒'};
+
+/* 代偿预计值。chron: 'acute' | 'chronic' | ''（未知时取急性到慢性的合并区间） */
+function expected(kind,paco2,hco3,chron){
+ if(kind==='metAcid'){const m=1.5*hco3+8;return {of:'PaCO₂',lo:m-2,hi:m+2,text:`PaCO₂ = 1.5×${hco3}+8±2`}}
+ if(kind==='metAlk'){const m=0.7*hco3+21;return {of:'PaCO₂',lo:m-5,hi:Math.min(m+5,55),text:`PaCO₂ = 0.7×${hco3}+21±5（代偿上限55）`}}
+ const d=paco2-40;
+ let a,c;
+ if(kind==='respAcid'){
+  a=[24+0.1*d-1.5,Math.min(24+0.1*d+1.5,30)];
+  c=[24+0.35*d-5.58,Math.min(24+0.35*d+5.58,45)];
+ }else{
+  a=[Math.max(24+0.2*d-2.5,18),24+0.2*d+2.5];
+  c=[Math.max(24+0.5*d-2.5,12),24+0.5*d+2.5];
+ }
+ const r=chron==='acute'?a:chron==='chronic'?c:[Math.min(a[0],c[0]),Math.max(a[1],c[1])];
+ const fa=`急性 ${f1(a[0])}~${f1(a[1])}`,fc=`慢性 ${f1(c[0])}~${f1(c[1])}`;
+ return {of:'HCO₃⁻',lo:r[0],hi:r[1],text:chron==='acute'?fa:chron==='chronic'?fc:`${fa}，${fc}（病程未知）`,acute:a,chronic:c};
+}
+
+function interpret(v){
+ const ph=v.pH,p=v.PaCO2,h=v.AB,chron=v.chron||'';
+ const warnings=[],notes=[],comp=[],found=new Set();
+
+ /* 0. Henderson-Hasselbalch 自洽校验 */
+ const hIon=24*p/h, phCalc=9-Math.log10(hIon);
+ if(Math.abs(phCalc-ph)>0.08){
+  return {valid:false,phCalc,disorders:[],diagnosis:`数据不自洽，未判读：按 PaCO₂ ${p} 与 HCO₃⁻ ${h} 推算 pH≈${phCalc.toFixed(2)}，输入值为 ${ph}。请核对录入与标本。`,comp,notes,warnings,ag:null};
+ }
+
+ const mLo=h<22,mHi=h>27,pHi=p>45,pLo=p<35;
+ const acidemia=ph<7.35,alkalemia=ph>7.45;
+
+ /* 1~3. 原发紊乱与代偿 */
+ let primary=null;
+ if(acidemia){
+  if(mLo&&pHi){found.add('metAcid');found.add('respAcid')}
+  else if(mLo)primary='metAcid';
+  else if(pHi)primary='respAcid';
+  else notes.push('pH 偏酸，但 PaCO₂ 与 HCO₃⁻ 均在参考范围边界内');
+ }else if(alkalemia){
+  if(mHi&&pLo){found.add('metAlk');found.add('respAlk')}
+  else if(mHi)primary='metAlk';
+  else if(pLo)primary='respAlk';
+  else notes.push('pH 偏碱，但 PaCO₂ 与 HCO₃⁻ 均在参考范围边界内');
+ }else{
+  const acidSide=ph<7.40;
+  if(mHi&&pHi)primary=acidSide?'respAcid':'metAlk';
+  else if(mLo&&pLo)primary=acidSide?'metAcid':'respAlk';
+  else if(mLo&&pHi){found.add('metAcid');found.add('respAcid')}
+  else if(mHi&&pLo){found.add('metAlk');found.add('respAlk')}
+  else if(pHi)primary='respAcid';
+  else if(pLo)primary='respAlk';
+  else if(mLo)primary='metAcid';
+  else if(mHi)primary='metAlk';
+ }
+
+ if(primary){
+  found.add(primary);
+  const e=expected(primary,p,h,chron);
+  const actual=e.of==='PaCO₂'?p:h;
+  const above=actual>e.hi+0.05,below=actual<e.lo-0.05;
+  let verdict='在预计范围内';
+  if(above||below){
+   const second=primary.startsWith('met')?(above?'respAcid':'respAlk'):(above?'metAlk':'metAcid');
+   found.add(second);
+   verdict=`${above?'高于':'低于'}预计范围 → 合并${NAMES[second]}`;
+  }else if(primary.startsWith('resp')&&!chron){
+   const inA=actual>=e.acute[0]&&actual<=e.acute[1],inC=actual>=e.chronic[0]&&actual<=e.chronic[1];
+   verdict+=inA&&inC?'（急、慢性均可，需结合病史）':inA?'（符合急性）':inC?'（符合慢性）':'（介于急慢性之间：慢性基础上急性改变、代偿未完成或混合紊乱，需结合病史）';
+  }
+  comp.push(`原发：${NAMES[primary]}。预计 ${e.text}；实测 ${e.of} ${actual}，${verdict}`);
+  if(!acidemia&&!alkalemia&&primary.startsWith('met')&&(mLo||mHi)&&(pLo||pHi))notes.push('代谢性紊乱经呼吸代偿后 pH 完全正常并不常见，请警惕合并紊乱');
+ }else if(found.size){
+  comp.push('PaCO₂ 与 HCO₃⁻ 的改变同时指向同一方向的紊乱，直接判为混合，不套代偿公式');
+ }else comp.push('PaCO₂ 与 HCO₃⁻ 无明确原发改变，不套代偿公式');
+
+ /* 4. AG（白蛋白校正）与 Δgap */
+ let ag=null;
+ const calc=has(v.Na)&&has(v.Cl)?v.Na-v.Cl-h:null;
+ const raw=calc!==null?calc:has(v.AG)?v.AG:null;
+ if(raw!==null){
+  if(calc===null)notes.push('AG 为手工录入值（缺 Na/Cl 无法自算），请确认不含 K⁺');
+  else if(has(v.AG)&&Math.abs(v.AG-calc)>3)notes.push(`化验单 AG ${v.AG} 与按 Na−Cl−HCO₃⁻ 计算值 ${f1(calc)} 相差较大（可能含 K⁺），以计算值为准`);
+  const corr=has(v.Alb)?raw+0.25*(40-v.Alb):raw;
+  ag={raw,corr,corrected:has(v.Alb),deltaGap:null};
+  if(!has(v.Alb))notes.push('未录白蛋白，AG 未校正；低白蛋白血症时可能漏诊高 AG 代酸');
+  if(corr>12&&corr<=16&&!found.has('metAcid'))notes.push('AG 轻度升高（>12 且 ≤16）而未见其他代酸证据：未单独判定高 AG 代酸，建议结合乳酸、酮体复查');
+  if(corr>16||(corr>12&&found.has('metAcid'))){
+   found.add('hagma');found.delete('metAcid');
+   ag.deltaGap=(corr-12)-(24-h);
+   if(corr<=16)notes.push('AG 仅轻度升高（≤16），特异性有限，请结合临床与乳酸、酮体');
+   if(ag.deltaGap>6){
+    if(found.has('respAcid')&&!found.has('metAlk'))notes.push('Δgap>6：可能合并代碱，也可能是慢性呼酸代偿性 HCO₃⁻ 升高');
+    else found.add('metAlk');
+   }
+   if(ag.deltaGap<-6)found.add('nagma');
+  }else{
+   if(found.has('metAcid')){found.delete('metAcid');found.add('nagma')}
+   if(corr<8)notes.push('AG 偏低：复核检验，考虑副蛋白、高钙/高镁、锂、卤素干扰等');
+  }
+ }else notes.push('缺 Na/Cl，未做 AG 分析，不能排除隐匿的代谢性紊乱');
+
+ /* 5. 危急值与氧合 */
+ const crit=(c,m)=>{if(c)warnings.push(m)};
+ crit(ph<7.20||ph>7.60,`pH ${ph}`);
+ crit(p<20||p>70,`PaCO₂ ${p} mmHg`);
+ crit(h<10||h>40,`HCO₃⁻ ${h} mmol/L`);
+ crit(has(v.K)&&(v.K<2.5||v.K>6.0),`K⁺ ${v.K} mmol/L`);
+ crit(has(v.Na)&&(v.Na<120||v.Na>160),`Na⁺ ${v.Na} mmol/L`);
+ crit(has(v.iCa)&&v.iCa<0.8,`离子钙 ${v.iCa} mmol/L`);
+ crit(has(v.Glu)&&(v.Glu<2.8||v.Glu>22.2),`血糖 ${v.Glu} mmol/L`);
+ crit(has(v.Lac)&&v.Lac>=4,`乳酸 ${v.Lac} mmol/L`);
+ crit(has(v.PaO2)&&v.PaO2<60,`PaO₂ ${v.PaO2} mmHg（${p>50?'Ⅱ型':'Ⅰ型'}呼吸衰竭范围，需结合吸氧条件）`);
+
+ const oxy={pf:null,aa:has(v.AaDO2)?v.AaDO2:null,aaLimit:null,text:[]};
+ if(has(v.FiO2)&&has(v.PaO2)){
+  const fi=v.FiO2/100;
+  oxy.pf=v.PaO2/fi;
+  const calcAa=fi*(760-47)-p/0.8-v.PaO2;
+  if(oxy.aa===null)oxy.aa=calcAa;
+  oxy.text.push(`PaO₂/FiO₂ = ${Math.round(oxy.pf)} mmHg${oxy.pf<=300?'（≤300，氧合受损）':''}`);
+  if(calcAa<-5)notes.push('按 FiO₂ 推算的 A-a 差为负值，请核对 FiO₂、PaO₂ 和标本是否混入气泡');
+ }
+ if(oxy.aa!==null){
+  if(v.FiO2===21&&has(v.age)){
+   oxy.aaLimit=v.age/4+4;
+   oxy.text.push(`A-a 差 ${f1(oxy.aa)} mmHg，该年龄空气下上限约 ${f1(oxy.aaLimit)}${oxy.aa>oxy.aaLimit?' → 增大':''}`);
+  }else oxy.text.push(`A-a 差 ${f1(oxy.aa)} mmHg（需同时有年龄且 FiO₂=21% 才判断是否增大）`);
+ }
+
+ const order=['hagma','nagma','metAcid','metAlk','respAcid','respAlk'];
+ const disorders=order.filter(k=>found.has(k));
+ const label=k=>NAMES[k]+(k.startsWith('resp')&&chron?(chron==='acute'?'（急性）':'（慢性）'):'');
+ const state=acidemia?'酸血症':alkalemia?'碱血症':'pH 正常';
+ let diagnosis;
+ if(!disorders.length)diagnosis=acidemia||alkalemia?`${state}，原发因素不明确，建议复查`:'未见明确酸碱紊乱';
+ else if(disorders.length===1)diagnosis=`${label(disorders[0])}（${state}）`;
+ else diagnosis=`混合性紊乱：${disorders.map(label).join(' + ')}（${state}）`;
+ return {valid:true,phCalc,disorders,diagnosis,comp,notes,warnings,ag,oxy};
+}
+/*LOGIC-END*/
 let lastResult=null; let revealed=false;
+const NEED=['pH','PaCO2','AB'];
+const $=id=>document.getElementById(id);
+const refText=it=>it.unit==='—'?it.ref:`${it.ref} ${it.unit}`;
 
 function build(){
  for(const g of ['A','B','C']){
-  const el=document.getElementById('group'+g);
-  el.innerHTML='';
+  const el=$('group'+g);el.innerHTML='';
   ITEMS.filter(x=>x.group===g).forEach(it=>{
-   const d=document.createElement('div');d.className='field'+(it.req?' req':'');d.id='field_'+it.id;
-   d.innerHTML=`<div><div class="name">${it.name}${it.req?'<i>必填</i>':'<i class="opt">选填</i>'}</div><div class="ref">参考：${it.ref} ${it.unit}</div><div class="item-desc">${it.desc||''}</div><div class="flag" id="flag_${it.id}"></div></div>
-   <div><input id="in_${it.id}" type="number" step="${it.step||'0.1'}" placeholder="空白"${it.pmin!==undefined?` min="${it.pmin}" max="${it.pmax}"`:''}><div class="unit">${it.unit}</div></div>`;
+   const d=document.createElement('div');d.className='field'+(NEED.includes(it.id)?' req':'');d.id='field_'+it.id;
+   d.innerHTML=`<div><div class="name">${it.name}${NEED.includes(it.id)?'<i>必填</i>':'<i class="opt">选填</i>'}</div><div class="ref">参考：${refText(it)}</div><div class="item-desc">${it.desc||''}</div><div class="flag" id="flag_${it.id}"></div></div>
+   <div><input id="in_${it.id}" type="number" inputmode="${it.pmin<0?'text':'decimal'}" step="${it.step||'0.1'}" placeholder="空白" min="${it.pmin}" max="${it.pmax}" aria-label="${it.name}"><div class="unit">${it.unit}</div></div>`;
    el.appendChild(d);
-   d.querySelector('input').addEventListener('input',()=>{liveFlag(it);clearMissing(it.id)});
+   const input=d.querySelector('input');
+   input.addEventListener('input',()=>{invalidate();liveFlag(it);d.classList.remove('missing')});
+   input.addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
   });
  }
+ const c=document.createElement('div');c.className='field';
+ c.innerHTML='<div><div class="name">呼吸紊乱病程<i class="opt">选填</i></div><div class="ref">影响呼酸 / 呼碱的代偿判断</div></div><div><select id="chron" aria-label="呼吸紊乱病程"><option value="">未知</option><option value="acute">急性</option><option value="chronic">慢性（数天以上）</option></select></div>';
+ $('groupB').appendChild(c);
+ $('chron').addEventListener('change',invalidate);
+ try{$('direct').checked=localStorage.getItem('bg-direct')==='1'}catch(e){}
+ $('direct').addEventListener('change',e=>{try{localStorage.setItem('bg-direct',e.target.checked?'1':'0')}catch(err){}});
 }
-function num(id){const v=parseFloat(document.getElementById('in_'+id).value);return isNaN(v)?null:v}
+function num(id){const x=parseFloat($('in_'+id).value);return isNaN(x)?null:x}
 function toggleDesc(){
- document.body.classList.toggle('hide-desc');
- const hidden=document.body.classList.contains('hide-desc');
- document.getElementById('descToggleText').textContent=hidden?'显示说明':'隐藏说明';
+ const hidden=document.body.classList.toggle('hide-desc');
+ $('descToggleText').textContent=hidden?'显示说明':'隐藏说明';
+}
+function judge(it,x){
+ if(it.low===null)return '';
+ return x<it.low?'low':x>it.high?'high':'ok';
 }
 function liveFlag(it){
- const v=num(it.id);const f=document.getElementById('flag_'+it.id);
- if(v===null){f.textContent='';f.className='flag';return}
- if(it.pmin!==undefined&&(v<it.pmin||v>it.pmax)){f.textContent='⚠ 超出生理范围（'+it.pmin+'~'+it.pmax+'），请核对';f.className='flag warn';return}
- if(v<it.low){f.textContent='▼ 低于下限';f.className='flag down'}
- else if(v>it.high){f.textContent='▲ 高于上限';f.className='flag up'}
- else{f.textContent='● 正常';f.className='flag ok'}
+ const x=num(it.id),f=$('flag_'+it.id);
+ f.textContent='';f.className='flag';
+ if(x===null)return;
+ if(x<it.pmin||x>it.pmax){f.textContent=`⚠ 超出可录入范围（${it.pmin}~${it.pmax}），请核对`;f.className='flag warn';return}
+ const j=judge(it,x);
+ if(j==='low'){f.textContent='▼ 低于下限';f.className='flag down'}
+ else if(j==='high'){f.textContent='▲ 高于上限';f.className='flag up'}
+ else if(j==='ok'){f.textContent='● 正常';f.className='flag ok'}
+}
+function invalidate(){
+ const had=lastResult!==null;
+ lastResult=null;revealed=false;
+ $('diagText').textContent='——';$('diagText').classList.remove('reveal');
+ $('detail').classList.add('hidden');$('lockbox').classList.remove('hidden');
+ $('revealBtn').disabled=true;$('revealBtn').textContent='点击显示诊断与分析';
+ $('lockbox').querySelector('h3').textContent=had?'输入已修改，请重新分析':'分析尚未运行';
+ $('alertBox').classList.remove('show');$('alertBox').innerHTML='';
+}
+function showAlert(title,list,ids){
+ const ab=$('alertBox');
+ ab.innerHTML=`<b>⚠ ${title}</b><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ void ab.offsetWidth;ab.classList.add('show');
+ ids.forEach(k=>$('field_'+k).classList.add('missing'));
+ $('field_'+ids[0]).scrollIntoView({behavior:'smooth',block:'center'});
+ $('in_'+ids[0]).focus({preventScroll:true});
 }
 function resetAll(){
- ITEMS.forEach(it=>{document.getElementById('in_'+it.id).value='';liveFlag(it);const f=document.getElementById('field_'+it.id);if(f)f.classList.remove('missing')});
- document.getElementById('err').textContent='';
- const ab=document.getElementById('alertBox');ab.classList.remove('show');ab.innerHTML='';
- lastResult=null;revealed=false;
- document.getElementById('diagText').textContent='——';document.getElementById('diagText').classList.remove('reveal');
- document.getElementById('detail').classList.add('hidden');document.getElementById('revealBtn').disabled=true;
-}
-function clearMissing(id){
- const f=document.getElementById('field_'+id);if(f)f.classList.remove('missing');
- const need=['pH','PaCO2','AB','SB','Na','Cl'];
- const still=need.filter(k=>num(k)===null);
- if(!still.length){const ab=document.getElementById('alertBox');ab.classList.remove('show');ab.innerHTML='';document.getElementById('err').textContent=''}
+ ITEMS.forEach(it=>{$('in_'+it.id).value='';liveFlag(it);$('field_'+it.id).classList.remove('missing')});
+ $('chron').value='';lastResult=null;invalidate();
 }
 function analyze(){
- const err=document.getElementById('err');
- const ab=document.getElementById('alertBox');
- const need=['pH','PaCO2','AB','SB','Na','Cl'];
- const miss=need.filter(k=>num(k)===null);
- ITEMS.forEach(it=>{const f=document.getElementById('field_'+it.id);if(f)f.classList.remove('missing')});
- const bad=ITEMS.filter(it=>{const w=num(it.id);return w!==null&&it.pmin!==undefined&&(w<it.pmin||w>it.pmax)});
- if(bad.length){
-  const names=bad.map(it=>`${it.name}（生理范围 ${it.pmin}~${it.pmax}，当前 ${num(it.id)}）`);
-  ab.innerHTML=`<b>⚠ 以下数值超出生理范围，疑似录入错误（共 ${bad.length} 项）：</b><ul>${names.map(n=>`<li>${n}</li>`).join('')}</ul><div style="margin-top:6px;font-size:12.5px">请核对黄色警示框对应指标后再点“开始分析”。</div>`;
-  ab.classList.remove('show');void ab.offsetWidth;ab.classList.add('show');
-  err.textContent='';
-  const first=document.getElementById('field_'+bad[0].id);if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
-  const firstInput=document.getElementById('in_'+bad[0].id);if(firstInput)firstInput.focus({preventScroll:true});
-  return}
- if(miss.length){
-  const names=miss.map(k=>{const it=ITEMS.find(x=>x.id===k);return `${it.name}（参考 ${it.ref} ${it.unit}）`});
-  ab.innerHTML=`<b>⚠ 必填项未填写（共 ${miss.length} 项）：</b><ul>${names.map(n=>`<li>${n}</li>`).join('')}</ul><div style="margin-top:6px;font-size:12.5px">请补填红色闪烁框对应的指标后再点“开始分析”。</div>`;
-  ab.classList.remove('show');void ab.offsetWidth;ab.classList.add('show');
-  err.textContent='';
-  miss.forEach(k=>{const f=document.getElementById('field_'+k);if(f){f.classList.remove('missing');void f.offsetWidth;f.classList.add('missing')}});
-  const first=document.getElementById('field_'+miss[0]);if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
-  const firstInput=document.getElementById('in_'+miss[0]);if(firstInput)firstInput.focus({preventScroll:true});
-  return}
- ab.classList.remove('show');ab.innerHTML='';
- ITEMS.forEach(it=>liveFlag(it));
- const v={};ITEMS.forEach(it=>v[it.id]=num(it.id));
- let agAuto=null;
- if(v.AG===null&&v.Na!==null&&v.Cl!==null&&v.AB!==null){agAuto=v.Na-(v.Cl+v.AB)}
- const agEff=v.AG!==null?v.AG:agAuto;
- const r=interpret(v,agEff,agAuto);
- lastResult={v,agEff,agAuto,r};revealed=false;
- document.getElementById('diagText').textContent=r.diagnosis;
- document.getElementById('diagText').classList.remove('reveal');
- document.getElementById('detail').classList.add('hidden');
- document.getElementById('revealBtn').disabled=false;
- document.getElementById('revealBtn').textContent='点击显示诊断与分析';
- document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+ invalidate();
+ ITEMS.forEach(it=>{$('field_'+it.id).classList.remove('missing');liveFlag(it)});
+ const bad=ITEMS.filter(it=>{const x=num(it.id);return $('in_'+it.id).validity.badInput||(x!==null&&(x<it.pmin||x>it.pmax))});
+ if(bad.length)return showAlert('以下数值超出可录入范围或格式错误：',bad.map(it=>`${it.name}（${it.pmin}~${it.pmax} ${it.unit}）`),bad.map(it=>it.id));
+ const miss=ITEMS.filter(it=>NEED.includes(it.id)&&num(it.id)===null);
+ if(miss.length)return showAlert('必填项未填写：',miss.map(it=>`${it.name}（参考 ${refText(it)}）`),miss.map(it=>it.id));
+ const v={};ITEMS.forEach(it=>v[it.id]=num(it.id));v.chron=$('chron').value;
+ lastResult={v,r:interpret(v),time:new Date().toLocaleString('zh-CN',{hour12:false})};
+ $('diagText').textContent=lastResult.r.diagnosis;
+ $('revealBtn').disabled=false;
+ $('lockbox').querySelector('h3').textContent='分析完成';
+ if($('direct').checked||!lastResult.r.valid||lastResult.r.warnings.length)toggleReveal();
+ $('resultCard').scrollIntoView({behavior:'smooth'});
 }
 function toggleReveal(forceHide){
  if(!lastResult)return;
- if(forceHide===true){revealed=false}
- else revealed=!revealed;
- document.getElementById('diagText').classList.toggle('reveal',revealed);
- document.getElementById('detail').classList.toggle('hidden',!revealed);
- document.getElementById('revealBtn').textContent=revealed?'再次隐藏':'点击显示诊断与分析';
+ revealed=forceHide===true?false:!revealed;
+ $('diagText').classList.toggle('reveal',revealed);
+ $('detail').classList.toggle('hidden',!revealed);
+ $('revealBtn').textContent=revealed?'再次隐藏':'点击显示诊断与分析';
  if(revealed)renderDetail();
 }
-function interpret(v,agEff,agAuto){
- const ph=v.pH,paco2=v.PaCO2,hco3=v.AB,sb=v.SB;
- const steps=[];const tags=[];const causes=[];let calc='';
- const phS=ph<7.35?'酸血症（pH<7.35）':ph>7.45?'碱血症（pH>7.45）':'正常（代偿期可能）';
- steps.push(`<h4>1. pH定性</h4><p>pH ${ph.toFixed(3)} → <b>${phS}</b></p>`);
- const metLow=hco3<22,metHigh=hco3>27,respHigh=paco2>45,respLow=paco2<35;
- let s2=`<h4>2. 原发趋向</h4><p>HCO₃⁻(AB) ${hco3} ${metLow?'↓ 代酸趋向':metHigh?'↑ 代碱趋向':'正常'}；PaCO₂ ${paco2} ${respHigh?'↑ 呼酸趋向':respLow?'↓ 呼碱趋向':'正常'}</p>`;
- const diff=hco3-sb;
- s2+=`<p>AB ${hco3} vs SB ${sb}：${diff>0?`AB＞SB（+${diff.toFixed(1)}），支持代谢性碱中毒 / 呼吸性酸中毒` : diff<0?`AB＜SB（${diff.toFixed(1)}），支持代谢性酸中毒 / 呼吸性碱中毒`:'AB≈SB，无明显急慢性呼吸成分别离'}</p>`;
- steps.push(s2);
- let comp=[];
- if(metLow){
-  const exp=1.5*hco3+8;comp.push(`代酸Winter公式：预期PaCO₂ = 1.5×${hco3}+8 = ${exp.toFixed(1)}±2 → ${(exp-2).toFixed(1)}~${(exp+2).toFixed(1)}，实测${paco2} ${paco2>exp+2?'偏高，提示合并呼吸性酸中毒':paco2<exp-2?'偏低，提示合并呼吸性碱中毒':'符合单纯代酸代偿'}`);
- }
- if(metHigh){
-  const exp=0.7*hco3+21;comp.push(`代碱公式：预期PaCO₂ = 0.7×${hco3}+21 = ${exp.toFixed(1)}±5 → ${(exp-5).toFixed(1)}~${(exp+5).toFixed(1)}，实测${paco2} ${paco2>exp+5?'偏高，提示合并呼吸性酸中毒':paco2<exp-5?'偏低，提示合并呼吸性碱中毒':'符合单纯代碱代偿'}`);
- }
- if(respHigh){
-  const acute=24+(paco2-40)*0.1, chronic=24+(paco2-40)*0.35;
-  comp.push(`呼酸预计HCO₃⁻：急性≈${acute.toFixed(1)}，慢性≈${chronic.toFixed(1)}，实测${hco3} ${hco3>chronic+1?'高于慢性预计，提示合并代碱':hco3<acute-1?'低于急性预计，提示合并代酸':'介于急慢性之间'}`);
- }
- if(respLow){
-  const acute=24-(40-paco2)*0.2, chronic=24-(40-paco2)*0.5;
-  comp.push(`呼碱预计HCO₃⁻：急性≈${acute.toFixed(1)}，慢性≈${chronic.toFixed(1)}，实测${hco3} ${hco3<chronic-1?'低于慢性预计，提示合并代酸':hco3>acute+1?'高于急性预计，提示合并代碱':'介于急慢性之间'}`);
- }
- if(!comp.length)comp.push('HCO₃⁻与PaCO₂均在正常范围内或仅边界轻度偏移，无需套用失代偿公式，重点看AB/SB与AG。');
- steps.push(`<h4>3. 代偿验证</h4><p>${comp.join('</p><p>')}</p>`);
- let agTxt='';
- if(agEff!==null&&agEff!==undefined){
-  const st=agEff>12?'升高（高AG代酸）':agEff>=8?'正常':'降低（低AG）';
-  agTxt=`AG ${agEff.toFixed(1)}${agAuto!==null&&v.AG===null?`（自动计算 Na ${v.Na}−(Cl ${v.Cl}+HCO₃ ${v.AB})）`:''} → ${st}`;
-  if(agEff>12){
-   const dr=(agEff-12)/(24-hco3);const dg=(agEff-12)+(hco3-24);
-   agTxt+=`；Delta比值≈${isFinite(dr)?dr.toFixed(2):'—'}（1~2为单纯高AG代酸，<1提示合并高氯性代酸，>2提示合并代碱），Delta间隙≈${dg.toFixed(1)}（>6提示合并代碱，<-6提示合并高氯代酸）`;
-   if(hco3>=24)agTxt+='；注意HCO₃≥24时分母为负/零，Delta比值仅供参考，需结合临床';
-  }
-  if(agEff<8)agTxt+='；低AG多见于低白蛋白/血液稀释/检验因素，少见为阳离子副蛋白';
- } else agTxt='AG无数据（钠氯AB不全或未填写），跳过AG分析。';
- steps.push(`<h4>4. AG与电解质</h4><p>${agTxt}</p><p>Na ${v.Na}，Cl ${v.Cl}（${v.Cl>109?'偏高氯，倾向高氯性代酸/抵消AG':v.Cl<98?'偏低氯，倾向代碱':'正常'}），K ${v.K??'—'}${v.K!==null?(v.K<3.5?'低于下限，代碱/利尿/呕吐常见低钾':v.K>4.9?'高于上限，代酸/肾衰/溶损可见高钾':'正常'):''}</p>`);
- const aux=[];
- if(v.BE!==null)aux.push(`BE ${v.BE} ${v.BE>3?'正值加大（碱过多）':v.BE<-3?'负值加大（酸过多）':'正常'}`);
- if(v.Lac!==null)aux.push(`乳酸 ${v.Lac} ${v.Lac>2?'↑ 组织低灌注/缺氧可能':v.Lac>1.7?'临界高':'正常，无明显休克缺氧'}`);
- if(v.PaO2!==null)aux.push(`PaO₂ ${v.PaO2} ${v.PaO2>105?'↑ 多为吸氧状态，需结合FiO₂算氧合指数':v.PaO2<80?'↓ 低氧血症':'正常'}`);
- if(v.AaDO2!==null)aux.push(`A-aDO₂ ${v.AaDO2} ${v.AaDO2>75?'↑ 肺换气障碍（V/Q失调/分流/弥散障碍）':v.AaDO2<10?'偏低':'正常'}`);
- if(v.Glu!==null)aux.push(`血糖 ${v.Glu} ${v.Glu>6.1?'↑ 应激性高血糖/糖尿病可能':v.Glu<3.9?'↓ 低血糖':'正常'}`);
- if(v.Hct!==null)aux.push(`Hct ${v.Hct}% ${v.Hct<38?'↓ 贫血/稀释，携氧下降':v.Hct>51?'↑ 浓缩/红细胞增多':'正常'}`);
- if(v.iCa!==null)aux.push(`离子钙 ${v.iCa} ${v.iCa<1.12?'↓':v.iCa>1.32?'↑':'正常偏'+(v.iCa<1.18?'低':'中')}`);
- if(v.TCO2!==null)aux.push(`TCO₂ ${v.TCO2} 与AB趋势${Math.abs(v.TCO2-hco3)<3?'一致':'分离，注意检验'}`);
- if(!aux.length)aux.push('选填辅助指标均为空，仅以核心6项判读。');
- steps.push(`<h4>5. 氧合与代谢辅助</h4><p>${aux.join('</p><p>')}</p>`);
- let diag='';
- const bothUp=metHigh&&respHigh, bothDown=metLow&&respLow;
- if(ph>=7.35&&ph<=7.45){
-  if(!metLow&&!metHigh&&!respLow&&respHigh&&hco3<=27.5)diag='大致正常，轻度CO₂潴留倾向（代偿期）';
-  else if(bothUp)diag='pH正常型混合倾向：代谢性碱中毒倾向 + 呼吸性酸中毒倾向（代偿期）';
-  else if(bothDown)diag='pH正常型混合倾向：代谢性酸中毒倾向 + 呼吸性碱中毒倾向（代偿期）';
-  else if(metLow&&!respLow&&!respHigh)diag='代偿期代谢性酸中毒可疑（pH已代偿）';
-  else if(metHigh&&!respLow&&!respHigh)diag='代偿期代谢性碱中毒可疑（pH已代偿）';
-  else if(respHigh&&!metLow&&!metHigh)diag='代偿期呼吸性酸中毒可疑（pH已代偿）';
-  else if(respLow&&!metLow&&!metHigh)diag='代偿期呼吸性碱中毒可疑（pH已代偿）';
-  else diag='酸碱大致平衡，边界值需动态复查';
-  if(agEff!==null&&agEff>12)diag=(diag+'，高AG型（提示高AG代酸可能，查白蛋白/乳酸/酮体）');
- } else if(ph<7.35){
-  if(metLow&&(paco2<=45))diag='代谢性酸中毒（失代偿）为主';
-  else if(respHigh&&(hco3>=22))diag='呼吸性酸中毒（失代偿）为主';
-  else if(metLow&&respHigh)diag='混合性酸中毒：代谢性酸中毒 + 呼吸性酸中毒';
-  else diag='酸血症，混合因素待查';
-  if(agEff>12)diag+='，高AG型';
- } else {
-  if(metHigh&&(paco2>=35))diag='代谢性碱中毒（失代偿）为主';
-  else if(respLow&&(hco3<=27))diag='呼吸性碱中毒（失代偿）为主';
-  else if(metHigh&&respLow)diag='混合性碱中毒：代谢性碱中毒 + 呼吸性碱中毒';
-  else diag='碱血症，混合因素待查';
-  if(agEff!==null&&agEff>12)diag=(diag+'，高AG型（提示高AG代酸合并，查白蛋白/乳酸/酮体）');
- }
- if(agEff!==null&&agEff<8)diag+='（合并低AG，需查白蛋白/稀释）';
- if(diag.includes('代酸')||diag.includes('代谢性酸中毒'))tags.push('代谢性酸中毒');
- if(diag.includes('代碱')||diag.includes('代谢性碱中毒'))tags.push('代谢性碱中毒');
- if(diag.includes('呼酸')||diag.includes('呼吸性酸中毒'))tags.push('呼吸性酸中毒');
- if(diag.includes('呼碱')||diag.includes('呼吸性碱中毒'))tags.push('呼吸性碱中毒');
- if(agEff>12)tags.push('高AG');
- if(agEff!==null&&agEff<8)tags.push('低AG');
- if(v.AaDO2!==null&&v.AaDO2>75)tags.push('换气障碍');
- const C={
-  '代谢性酸中毒':['严重腹泻、肠瘘、胰瘘、胆道引流致NaHCO₃丢失','肾衰竭/肾小管功能异常、乙酰唑胺','缺氧低灌注致乳酸性酸中毒（查乳酸/循环）','糖尿病酮症、饥饿、酒精性酮症','外源固定酸：阿司匹林、氯化铵、盐酸精氨酸','高钾血症致H⁺外移'],
-  '代谢性碱中毒':['剧烈呕吐、长期胃肠减压丢H⁺丢Cl⁻（低氯低钾性）','袢利尿剂/噻嗪类、醛固酮增多','过量NaHCO₃、乳酸钠/乙酸钠、大量库存血（枸橼酸盐）','低钾血症：H⁺内移+肾排H⁺增多，可见反常性酸性尿'],
-  '呼吸性酸中毒':['中枢抑制：颅脑损伤、麻醉/镇静过量、呼吸机不当','气道梗阻：喉痉挛水肿、异物、溺水（急性）','COPD、哮喘、胸廓畸形、呼吸肌麻痹、气胸积液（慢性）','肺实质：重症肺炎、肺水肿、肺纤维化；环境CO₂过高'],
-  '呼吸性碱中毒':['中枢刺激：脑炎外伤肿瘤、癔症通气过度、水杨酸、呼吸机潮气量过大','高热、甲亢、疼痛创伤、革兰阴性菌败血症致代谢亢进','低氧血症/低环境氧刺激过度通气']
- };
- tags.forEach(t=>{if(C[t])causes.push({t,list:C[t]})});
- if(v.AaDO2!==null&&v.AaDO2>75)causes.push({t:'肺换气障碍（A-aDO₂升高）',list:['V/Q比例失调、分流、弥散障碍','查FiO₂并算PaO₂/FiO₂、查胸片/肺部体征','Hct低会加重氧供不足']});
- if(agEff!==null&&agEff<8)causes.push({t:'低AG解释',list:['首先考虑低白蛋白血症、补液稀释（结合Hct/总蛋白）','复查排除检验误差','少见：多发性骨髓瘤阳离子副蛋白、高钙/高镁/锂']});
- if(v.Glu!==null&&v.Glu>6.1)causes.push({t:'血糖升高',list:['应激性高血糖（感染创伤手术激素）','糖尿病/输糖，查空腹血糖+糖化']});
- if(v.Lac!==null&&v.Lac<=1.7)causes.push({t:'乳酸正常',list:['暂无组织严重低灌注/休克证据，利好']});
- if(v.Lac!==null&&v.Lac>2)causes.push({t:'乳酸升高',list:['循环障碍、缺氧、感染，优先纠正灌注']});
- calc=`输入：pH ${ph} | PaCO₂ ${paco2} | AB/HCO₃ ${hco3} | SB ${sb} | Na ${v.Na} | Cl ${v.Cl} | AG ${agEff!==null?agEff.toFixed(1):'—'}\n`+comp.join('\n');
- return {diagnosis:diag,steps,tags,causes,calc};
-}
+const CAUSES={
+ hagma:['乳酸酸中毒：休克、低氧、脓毒症、药物（如二甲双胍）','酮症酸中毒：糖尿病、饥饿、酒精','肾衰竭（尿毒症酸潴留）','中毒：水杨酸、甲醇、乙二醇等'],
+ nagma:['胃肠道丢失 HCO₃⁻：腹泻、肠瘘、胰瘘、胆道引流','肾小管酸中毒、乙酰唑胺','大量输注生理盐水等含氯液体'],
+ metAcid:['AG 未知：请补录 Na、Cl（最好加白蛋白）后区分高 AG 与正常 AG'],
+ metAlk:['氯反应性（尿氯常低）：呕吐、胃肠减压、利尿剂停用后、高碳酸血症纠正后','氯抵抗性（尿氯常高）：盐皮质激素过多、严重低钾、利尿剂使用中','碱负荷：碳酸氢钠、大量输血（枸橼酸盐）'],
+ respAcid:['中枢抑制：颅脑损伤、镇静麻醉药过量','气道梗阻、COPD、重症哮喘','神经肌肉病、胸廓畸形、气胸或大量胸腔积液','呼吸机通气不足'],
+ respAlk:['低氧血症、肺栓塞、肺炎','疼痛、焦虑、发热、脓毒症','中枢神经系统疾病、水杨酸、妊娠、肝衰竭','呼吸机过度通气']
+};
 function renderDetail(){
- const {v,agEff,agAuto,r}=lastResult;
- document.getElementById('diagFinal').textContent='初步判断：'+r.diagnosis;
- document.getElementById('diagTags').innerHTML=r.tags.map(t=>`<span class="tag ${/高AG|换气|低AG/.test(t)?'hot':''}">${t}</span>`).join('')||'<span class="tag">大致平衡</span>';
- document.getElementById('steps').innerHTML=r.steps.join('');
- document.getElementById('calc').textContent=r.calc;
- document.getElementById('causes').innerHTML=r.causes.map(c=>`<div class="cause"><b>【${c.t}】可能原因：</b><ul>${c.list.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')||'<div class="cause"><b>暂无特定病因指向，</b>建议动态复查并结合病史。</div>';
- let rows=ITEMS.map(it=>{
-  const val=v[it.id];const disp=val===null?'—':val;
-  let flag='—';
-  if(val!==null)flag=val<it.low?'↓ 低':val>it.high?'↑ 高':'正常';
-  return `<tr><td>${it.name}</td><td><b>${disp}</b> ${it.unit}</td><td>${it.ref}</td><td>${flag}</td></tr>`;
+ const {v,r,time}=lastResult;
+ const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+ $('critBox').innerHTML=r.warnings.length?`<div class="crit">⚠ 危急值，请立即复核并处理：<ul style="margin-left:20px">${li(r.warnings)}</ul></div>`:'';
+ $('diagFinal').textContent=(r.valid?'初步判断：':'')+r.diagnosis;
+ $('diagTags').innerHTML=r.disorders.map(k=>`<span class="tag ${k==='hagma'?'hot':''}">${NAMES[k]}</span>`).join('');
+ const steps=[];
+ if(r.valid){
+  const st=v.pH<7.35?'酸血症':v.pH>7.45?'碱血症':'正常';
+  steps.push(`<h4>1. pH</h4><p>${v.pH} → ${st}；PaCO₂ ${v.PaCO2}，HCO₃⁻ ${v.AB}${v.SB!==null?`，AB−SB = ${f1(v.AB-v.SB)}`:''}</p>`);
+  steps.push(`<h4>2. 原发紊乱与代偿</h4><p>${r.comp.join('</p><p>')}</p>`);
+  if(r.ag)steps.push(`<h4>3. 阴离子隙</h4><p>AG ${f1(r.ag.raw)}${r.ag.corrected?`，白蛋白校正后 ${f1(r.ag.corr)}`:''}${r.ag.deltaGap!==null?`；Δgap ${f1(r.ag.deltaGap)}`:''}</p>`);
+  const aux=[...r.oxy.text];
+  if(v.TCO2!==null&&Math.abs(v.TCO2-(v.AB+0.03*v.PaCO2))>2)aux.push('TCO₂ 与 HCO₃⁻+0.03×PaCO₂ 相差超过 2，请核对');
+  if(v.K!==null&&(v.K<3.5||v.K>4.9))aux.push(`K⁺ ${v.K}，${v.K<3.5?'低钾':'高钾'}`);
+  if(v.Lac!==null&&v.Lac>1.7)aux.push(`乳酸 ${v.Lac} 升高：评估灌注与氧供`);
+  if(aux.length)steps.push(`<h4>4. 氧合与其他</h4><p>${aux.join('</p><p>')}</p>`);
+  if(r.notes.length)steps.push(`<h4>注意事项</h4><p>${r.notes.join('</p><p>')}</p>`);
+ }
+ $('steps').innerHTML=steps.join('')||'<p>请核对后重新录入。</p>';
+ $('calc').textContent=`输入：pH ${v.pH} | PaCO₂ ${v.PaCO2} | HCO₃⁻ ${v.AB} | 按此 PaCO₂/HCO₃⁻ 推算 pH ${r.phCalc.toFixed(2)}`;
+ $('causes').innerHTML=r.disorders.map(k=>`<div class="cause"><b>【${NAMES[k]}】常见原因：</b><ul>${li(CAUSES[k])}</ul></div>`).join('');
+ const rows=ITEMS.map(it=>{
+  const x=v[it.id],j=x===null?'':judge(it,x);
+  return `<tr><td>${it.name}</td><td><b>${x===null?'—':x}</b> ${it.unit}</td><td>${it.ref}</td><td>${j==='low'?'↓ 低':j==='high'?'↑ 高':j==='ok'?'正常':'—'}</td></tr>`;
  });
- if(agAuto!==null&&v.AG===null)rows.push(`<tr><td>AG（自动计算）</td><td><b>${agAuto.toFixed(1)}</b> mmol/L</td><td>8 ~ 12</td><td>${agAuto<8?'↓ 低':agAuto>12?'↑ 高':'正常'}</td></tr>`);
- document.getElementById('sumTable').innerHTML='<tr><th>指标</th><th>输入值</th><th>参考值</th><th>判定</th></tr>'+rows.join('');
+ $('sumTable').innerHTML='<tr><th>指标</th><th>输入值</th><th>参考值</th><th>判定</th></tr>'+rows.join('');
+ $('stamp').textContent=`分析时间 ${time} · 规则版本 ${RULE_VERSION} · 仅供教学辅助`;
 }
 build();
 </script>
